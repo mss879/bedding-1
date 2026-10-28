@@ -147,9 +147,10 @@ browser bundle.
   storefront) and delete. Deleting one leaves its products in the collection,
   unfiled. A product is filed from its own page with the **Sub-category**
   select, which offers the chosen collection's sub-categories only. The
-  storefront shows a sub-category — in the header panel, the shop's chips and
-  its tiles — once it holds something in stock, so the four empty bedlinen
-  headings appear by themselves as soon as a piece is added to them.
+  storefront lists every sub-category not hidden here — in the header panel,
+  the shop's chips and its tiles — stocked or not; an empty one shows "Coming
+  soon" until a piece is filed under it. Untick "show on the storefront" to
+  keep one out of the menus.
 - **Spa vouchers** (`/admin/vouchers`) — every code sold, with the order and
   customer, filterable by status and searchable by code. A product becomes a
   voucher with **Type → Spa voucher** on its page: its options are treatments

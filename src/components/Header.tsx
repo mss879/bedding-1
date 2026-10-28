@@ -15,7 +15,7 @@ import { useCart } from "./cart/CartContext";
 const navLinkClass =
   "whitespace-nowrap px-2.5 py-3 text-[0.62rem] font-medium tracking-[0.1em] uppercase transition-colors xl:px-3.5 xl:text-[0.68rem] xl:tracking-[0.14em]";
 
-/** What a collection's panel lists: its stocked sub-categories, then any editorial pages. */
+/** What a collection's panel lists: its sub-categories, then any editorial pages. */
 export type HeaderMenuEntry = {
   subcategories: Subcategory[];
   pages: CollectionPage[];
@@ -313,7 +313,7 @@ export function Header({
                       href={page.href}
                       image={page.image}
                       name={page.name}
-                      label="Feature"
+                      label={page.note ?? "Feature"}
                       onNavigate={closeMega}
                     />
                   </li>

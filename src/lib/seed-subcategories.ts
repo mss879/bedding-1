@@ -12,8 +12,8 @@ import type { Product, Subcategory } from "./types";
  * Slugs are unique across every collection (a product points at its
  * sub-category by slug alone), and `sort_order` is the merchandising order
  * the header menu, the shop chips and the shop-by-category tiles use. A
- * sub-category with no products is kept, but the storefront hides it until
- * one is added in the dashboard.
+ * sub-category with no products is still listed — the client's headings are
+ * the menu — and its shelf says new pieces are on their way.
  */
 
 const tile = (slug: string) => `/images/subcategories/${slug}.webp`;
@@ -88,20 +88,50 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     sort_order: 9,
   },
 
-  // ── Luxury Wellness ────────────────────────────────────────────────────
+  // ── Luxury Wellness — the client's seven headings (Oct 28), vouchers last.
+  // Candles & Home Scents is the seventh: a link to the Fragrance shelf, in
+  // collection-art.ts, since a candle can only belong to one collection.
   {
-    slug: "bath-body-rituals",
+    slug: "luxury-skincare",
     category_slug: "wellness",
-    name: "Bath & Body Rituals",
-    description: "Bath salts, botanical oils, rose quartz and the robe for afterwards.",
+    name: "Luxury Skincare",
+    description: "Rose quartz, facial oils and the slow, considered rituals of a well-kept complexion.",
     sort_order: 1,
   },
   {
-    slug: "sleep-rituals",
+    slug: "aromatherapy-essential-oils",
     category_slug: "wellness",
-    name: "Sleep Rituals",
-    description: "Silk masks and sleep sets for darker, deeper nights — at home or on a long-haul flight.",
+    name: "Aromatherapy & Essential Oils",
+    description: "Pure botanical oils and blends, distilled to calm a room, a pulse point or a long day.",
     sort_order: 2,
+  },
+  {
+    slug: "spa-bath-rituals",
+    category_slug: "wellness",
+    name: "Spa & Bath Rituals",
+    description: "Bath salts, soaks and petals — the spa's unhurried hour, drawn at home.",
+    sort_order: 3,
+  },
+  {
+    slug: "wellness-apparel",
+    category_slug: "wellness",
+    name: "Wellness Apparel",
+    description: "Waffle robes and silk eye masks, cut for the hours given over to rest.",
+    sort_order: 4,
+  },
+  {
+    slug: "holistic-wellness",
+    category_slug: "wellness",
+    name: "Holistic Wellness",
+    description: "Ayurvedic teas and silk sleep sets for darker, deeper nights — at home or on a long-haul flight.",
+    sort_order: 5,
+  },
+  {
+    slug: "luxury-hair-body-care",
+    category_slug: "wellness",
+    name: "Luxury Hair & Body Care",
+    description: "Golden body oils and gentle care for skin and hair, from crown to heel.",
+    sort_order: 6,
   },
   {
     slug: "spa-vouchers",
@@ -109,7 +139,7 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     name: "Wellness Vouchers & Spa Discounts",
     description:
       "Exclusive savings on spa experiences — buy the voucher here, then present its code at your chosen spa.",
-    sort_order: 3,
+    sort_order: 7,
   },
 
   // ── Fragrance ──────────────────────────────────────────────────────────
@@ -128,27 +158,70 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     sort_order: 2,
   },
 
-  // ── Home & Living ──────────────────────────────────────────────────────
+  // ── Home & Living — the client's ten headings (Oct 28). The tenth, Candles &
+  // Home Scents, links to the Fragrance shelf (collection-art.ts).
   {
-    slug: "tableware-objects",
+    slug: "kitchen-dining",
     category_slug: "home-living",
-    name: "Tableware & Objects",
-    description: "Hand-thrown stoneware, ceramic vessels and travertine for the table and the shelf.",
+    name: "Kitchen & Dining",
+    description: "Hand-thrown stoneware and linen for a table laid slowly, and lingered at.",
     sort_order: 1,
   },
   {
-    slug: "furniture-lighting",
+    slug: "art-accessories",
     category_slug: "home-living",
-    name: "Furniture & Lighting",
-    description: "Solid teak and woven rattan — pieces that warm with age.",
+    name: "Art & Accessories",
+    description: "Wheel-thrown vessels and quiet objects, chosen the way one chooses a painting.",
     sort_order: 2,
   },
   {
-    slug: "throws-textiles",
+    slug: "outdoor-living",
     category_slug: "home-living",
-    name: "Throws & Textiles",
-    description: "Handloom cotton for the sofa, the reading chair and cooler evenings.",
+    name: "Outdoor Living",
+    description: "Daybeds, lanterns and sheer linen for the terrace, the veranda and the long evening.",
     sort_order: 3,
+  },
+  {
+    slug: "seasonal-decor",
+    category_slug: "home-living",
+    name: "Seasonal Décor",
+    description: "Pieces for the festive table and the gifting season, kept in the maison's ivory and gold.",
+    sort_order: 4,
+  },
+  {
+    slug: "designer-lighting",
+    category_slug: "home-living",
+    name: "Designer Lighting Extensions",
+    description: "Hand-woven rattan and brushed brass — light turned into texture.",
+    sort_order: 5,
+  },
+  {
+    slug: "decorative-accessories",
+    category_slug: "home-living",
+    name: "Decorative Accessories",
+    description: "Travertine trays and brass details — the finishing pieces of a considered room.",
+    sort_order: 6,
+  },
+  {
+    slug: "bathroom-luxury-decor",
+    category_slug: "home-living",
+    name: "Bathroom Luxury Décor",
+    description: "Stone, glass and waffle cotton for a bathroom that feels like a private spa.",
+    sort_order: 7,
+  },
+  {
+    slug: "luxury-rugs-textiles",
+    category_slug: "home-living",
+    name: "Luxury Rugs & Textiles",
+    description: "Handloom cotton for the sofa, the reading chair and cooler evenings.",
+    sort_order: 8,
+  },
+  {
+    slug: "designer-furniture-handcrafted",
+    category_slug: "home-living",
+    name: "Designer Furniture – Handcrafted",
+    description: "Solid teak and hand-cut joinery — pieces that warm with age.",
+    sort_order: 9,
   },
 
   // ── Pearls & Fine Jewelry ──────────────────────────────────────────────
@@ -298,20 +371,16 @@ export const SUBCATEGORY_PRODUCTS: Record<string, string[]> = {
     "silk-filled-jacquard-duvet",
   ],
   "luxury-sleepwear-robes": ["silk-robe-nightdress-set", "silk-slip-nightdress"],
-  "bath-body-rituals": [
-    "ceylon-bath-soak-ritual-set",
-    "frangipani-body-oil",
-    "rose-quartz-facial-ritual-set",
+  "luxury-skincare": ["rose-quartz-facial-ritual-set"],
+  "spa-bath-rituals": ["ceylon-bath-soak-ritual-set"],
+  "wellness-apparel": ["waffle-linen-spa-robe", "3d-contour-silk-sleep-mask", "linen-eye-mask"],
+  "holistic-wellness": [
     "ayurvedic-tea-ritual-box",
-    "waffle-linen-spa-robe",
-  ],
-  "sleep-rituals": [
     "silk-sleep-ritual-set",
-    "3d-contour-silk-sleep-mask",
     "40-momme-silk-sleep-set",
     "mulberry-silk-travel-set",
-    "linen-eye-mask",
   ],
+  "luxury-hair-body-care": ["frangipani-body-oil"],
   "spa-vouchers": [
     "signature-spa-massage-voucher",
     "ayurvedic-half-day-ritual-voucher",
@@ -324,9 +393,12 @@ export const SUBCATEGORY_PRODUCTS: Record<string, string[]> = {
     "oud-rose-solid-perfume",
   ],
   "home-fragrance": ["ceylon-tea-vetiver-reed-diffuser", "sandalwood-sea-salt-candle"],
-  "tableware-objects": ["glazed-stoneware-dinner-set", "hand-thrown-ceramic-vase", "travertine-brass-tray"],
-  "furniture-lighting": ["rattan-pendant-light", "teak-bedside-table"],
-  "throws-textiles": ["handloom-cotton-throw"],
+  "kitchen-dining": ["glazed-stoneware-dinner-set"],
+  "art-accessories": ["hand-thrown-ceramic-vase"],
+  "designer-lighting": ["rattan-pendant-light"],
+  "decorative-accessories": ["travertine-brass-tray"],
+  "luxury-rugs-textiles": ["handloom-cotton-throw"],
+  "designer-furniture-handcrafted": ["teak-bedside-table"],
   "necklaces-pendants": ["freshwater-pearl-strand-necklace", "ceylon-blue-sapphire-pendant"],
   earrings: ["baroque-pearl-drop-earrings", "hammered-gold-vermeil-hoops"],
   "rings-bracelets": ["rainbow-moonstone-ring", "pearl-gold-vermeil-bracelet"],

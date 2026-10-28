@@ -188,12 +188,14 @@ export default async function ShopPage({
   const category = activeCategory?.slug ?? categoryParam;
   const fetched = await getProducts(category, q);
 
-  // The sub-categories worth a chip: this collection's, visible, and with
-  // something in stock that matches the search. Editorial pages follow them.
+  // The sub-categories worth a chip: this collection's visible ones — all of
+  // them, stocked or not, since the client's headings are the menu — narrowed
+  // to those with a match while searching. Editorial pages follow them.
   const counts = countBySubcategory(fetched, subcategories);
   const collectionSubs = activeCategory
     ? subcategories.filter(
-        (s) => s.category_slug === activeCategory.slug && s.show_in_nav !== false && counts.get(s.slug)
+        (s) =>
+          s.category_slug === activeCategory.slug && s.show_in_nav !== false && (!q || counts.get(s.slug))
       )
     : [];
   const pages = collectionPages(activeCategory?.slug);
@@ -255,8 +257,8 @@ export default async function ShopPage({
         : "Six collections — fragrance, wellness, home, jewellery, fashion and bedlinen — curated piece by piece.";
   const eyebrow = activeSub && activeCategory ? activeCategory.name : collectionTagline(category);
 
-  // A sub-category with nothing in it at all, as opposed to filters that
-  // matched nothing: reached only by a direct link, since no chip leads here.
+  // A sub-category with nothing in it yet, as opposed to filters that matched
+  // nothing: the menu still lists it, so its shelf says pieces are coming.
   const shelfEmpty = Boolean(activeSub) && !q && !counts.get(activeSub?.slug ?? "");
 
   // Carry the shopper's active filters through every chip and tile link.
@@ -368,11 +370,21 @@ export default async function ShopPage({
                   href={shopUrl({ category: activeCategory.slug, sub: s.slug, ...carry })}
                   image={s.image || activeCategory.image}
                   name={s.name}
-                  note={countLabel(counts.get(s.slug) ?? 0, voucherSubs.has(s.slug))}
+                  note={
+                    counts.get(s.slug)
+                      ? countLabel(counts.get(s.slug) ?? 0, voucherSubs.has(s.slug))
+                      : "Coming soon"
+                  }
                 />
               ))}
               {pages.map((page) => (
-                <Tile key={page.href} href={page.href} image={page.image} name={page.name} note="Feature" />
+                <Tile
+                  key={page.href}
+                  href={page.href}
+                  image={page.image}
+                  name={page.name}
+                  note={page.note ?? "Feature"}
+                />
               ))}
             </div>
           </Reveal>
@@ -413,9 +425,11 @@ export default async function ShopPage({
                   className={`chip ${activeSub?.slug === s.slug ? "chip-active" : ""}`}
                 >
                   {s.name}
-                  <span className={activeSub?.slug === s.slug ? "text-white/60" : "text-fog"}>
-                    {counts.get(s.slug)}
-                  </span>
+                  {counts.get(s.slug) ? (
+                    <span className={activeSub?.slug === s.slug ? "text-white/60" : "text-fog"}>
+                      {counts.get(s.slug)}
+                    </span>
+                  ) : null}
                 </Link>
               ))}
               {pages.map((page) => (

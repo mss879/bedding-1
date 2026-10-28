@@ -49,10 +49,27 @@ export type CollectionPage = {
   href: string;
   image: string;
   blurb: string;
+  /** The small label beside it; "Feature" unless it says otherwise. */
+  note?: string;
+};
+
+/**
+ * Candles and diffusers are filed under Fragrance, but the client lists them
+ * under Home & Living and Wellness too. A piece belongs to one collection, so
+ * those two menus link across to the one shelf rather than each holding a copy.
+ */
+const CANDLES_HOME_SCENTS: CollectionPage = {
+  name: "Candles & Home Scents",
+  href: "/shop?category=fragrances&sub=home-fragrance",
+  image: "/images/subcategories/home-fragrance.webp",
+  blurb: "Reed diffusers and candles that scent a room slowly, never all at once.",
+  note: "In Fragrance",
 };
 
 const PAGES: Record<string, CollectionPage[]> = {
+  "home-living": [CANDLES_HOME_SCENTS],
   wellness: [
+    CANDLES_HOME_SCENTS,
     {
       name: "Wellness Tourism – A Global Journey",
       href: "/wellness-tourism",

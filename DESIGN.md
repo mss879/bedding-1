@@ -148,8 +148,9 @@ WebGL failure falls through to a CSS gradient, full dispose on unmount.
   WhatsApp, basket) → centred row of the six collections under their full names, then
   About us. Each name is a button (with a small chevron) that opens its **collection
   panel on click** — never on hover: intro and "Explore the collection" on the left, the
-  stocked sub-categories as 56px square thumbnails with names in the middle (three
-  columns past six entries), editorial pages marked "Feature", and the collection's
+  sub-categories as 56px square thumbnails with names in the middle (three columns past
+  six entries), then pages — marked "Feature", or with their own note ("In Fragrance") —
+  and the collection's
   banner cropped 4:5 with its italic tagline on the right. It fades, closes on a second
   click, an outside press, Escape (focus returns to the name) or any link. A collection
   with nothing to list stays a plain link. Phones: the drawer's collections are
@@ -163,7 +164,7 @@ WebGL failure falls through to a CSS gradient, full dispose on unmount.
   "Shop by category" tile row of its sub-categories and pages → chip bar + filters +
   sort → 4-up grid → related searches. Inside a collection the chip bar is a
   **collection switcher** (an ink pill `select`, "All collections" + the six) followed by
-  `All`, one chip per stocked sub-category with its count in fog, page chips with a gold
+  `All`, one chip per sub-category (its count in fog once stocked), page chips with a gold
   ↗, and `On sale`; the landing view keeps the six collection chips. `?sub=` is carried
   through every filter and sort. A sub-category is a real page — its own title,
   description and canonical — and an empty one is noindex.
@@ -220,15 +221,27 @@ paths alongside Unsplash and Supabase Storage.
   **sub-categories** (`subcategories`, migration 0011), in their own sort order: under
   Fine Bedlinen & Sleep Luxury, the client's nine — Luxury Bedding, Pillows & Cushions,
   Throws & Quilts, Mattresses & Sleep Systems, Luxury Sleepwear & Robes, Accessories &
-  Décor, Lighting for Sleep Spaces, Bedroom Furniture, Headboards & Bed Frames.
+  Décor, Lighting for Sleep Spaces, Bedroom Furniture, Headboards & Bed Frames. Under
+  Home & Living, the client's ten (migration 0012): Kitchen & Dining, Art & Accessories,
+  Outdoor Living, Seasonal Décor, Designer Lighting Extensions, Decorative Accessories,
+  Bathroom Luxury Décor, Luxury Rugs & Textiles, Designer Furniture – Handcrafted, and
+  Candles & Home Scents (a page link). Under Luxury Wellness, the client's seven — Luxury
+  Skincare, Aromatherapy & Essential Oils, Spa & Bath Rituals, Wellness Apparel, Holistic
+  Wellness, Luxury Hair & Body Care, Candles & Home Scents — with Wellness Vouchers &
+  Spa Discounts kept after them.
 - A product sits in one collection and at most one of its sub-categories. Sub-category
   slugs are unique across the catalogue; the dashboard refuses a sub-category from
   another collection.
-- The storefront shows a sub-category only once it holds something in stock — menu,
-  chips, tiles and sitemap alike — so a shopper never opens an empty shelf. The
-  dashboard always shows all of them.
+- The menu, chips and tiles list every sub-category the dashboard hasn't hidden, stocked
+  or not: the client's headings are the menu (Oct 28). An empty one's tile says "Coming
+  soon" and its shelf says new pieces are on their way; it is noindex and left out of
+  the sitemap until something is filed under it. While searching, the chips narrow to
+  sub-categories with a match.
 - **Pages** beside the sub-categories (Wellness Tourism under Luxury Wellness) are code,
-  in `lib/collection-art.ts`, like banners: designed pages, not catalogue rows.
+  in `lib/collection-art.ts`, like banners: designed pages, not catalogue rows. A page
+  can also link across to another collection's shelf: Candles & Home Scents, under Home
+  & Living and Luxury Wellness, opens Fragrance → Home Fragrance, since a piece belongs
+  to one collection.
 - **Spa vouchers** are products of kind `voucher`: options are treatments, compare-at is
   the spa's own price, and each unit bought gets a code (`ENV-XXXX-XXXX`) in the
   `vouchers` table — issued when paid (card: automatically; bank transfer: when the

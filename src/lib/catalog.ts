@@ -143,9 +143,9 @@ export function countBySubcategory(
 }
 
 /**
- * The sub-categories worth showing a shopper, grouped by collection: hidden
- * ones and ones with nothing in stock are left out, so a menu entry or a chip
- * never opens onto an empty shelf.
+ * The sub-categories worth indexing, grouped by collection: hidden ones and
+ * ones with nothing in stock are left out. The menus list empty ones too, but
+ * an empty shelf is noindex, so it stays out of the sitemap.
  */
 export function stockedSubcategoriesByCollection(
   subcategories: Subcategory[],
