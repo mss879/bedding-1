@@ -9,7 +9,7 @@ import { gsap, SplitText, useGSAP, MOTION_OK, MOTION_REDUCE } from "@/lib/gsap";
  * The maison hero: a full-bleed cinematic loop of the maison with the headline
  * set over an ivory scrim.
  *
- * The film is a boomerang (forward + reversed), so it loops with no cut at all.
+ * The film's last second cross-fades into its first, so it loops with no cut.
  * It is decorative, so it carries no audio track and is hidden from the a11y
  * tree — the poster still is the fallback everywhere the video shouldn't or
  * can't play: reduced motion, a save-data connection, or a decode failure.

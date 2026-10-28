@@ -15,8 +15,8 @@ import { ValueProps } from "@/components/home/ValueProps";
 
 // The curtain holds until the hero's own assets are ready — poster, film and
 // fonts — so the hero is fully painted and can animate the instant it shows.
-const heroPoster = "/video/hero-atelier-poster.webp";
-const heroFilm = "/video/hero-atelier.mp4";
+const heroPoster = "/video/hero-maison-bed-poster.webp";
+const heroFilm = "/video/hero-maison-bed.mp4";
 // Module scope keeps these array identities stable, so the curtain's load
 // effect can never re-run and restart the count.
 const heroImages = [heroPoster];
