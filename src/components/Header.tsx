@@ -11,6 +11,16 @@ import { site, whatsappLink, formatPrice, FREE_DELIVERY_FROM } from "@/lib/site"
 import { HeaderSearch, HeaderSearchFallback } from "./HeaderSearch";
 import { useCart } from "./cart/CartContext";
 
+/**
+ * Hospitality & Trade is listed under Fine Bedlinen & Sleep Luxury, and also
+ * has a place of its own in the top bar, so a hotel buyer never has to guess
+ * it lives under bedding (client question, Oct 2026: "under Sleep Luxury, or
+ * a separate tab?" — both). Not in the collection row: that row is full at
+ * 1024px, with about 13px to spare, and a renamed collection would push a
+ * seventh link off the edge.
+ */
+const TRADE_LINK = { href: "/hotel-bulk", label: "Hospitality & Trade" };
+
 // Shared by the collection toggles and About us in the second row.
 const navLinkClass =
   "whitespace-nowrap px-2.5 py-3 text-[0.62rem] font-medium tracking-[0.1em] uppercase transition-colors xl:px-3.5 xl:text-[0.68rem] xl:tracking-[0.14em]";
@@ -162,6 +172,16 @@ export function Header({
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-0.5 md:ml-0">
+            <Link
+              href={TRADE_LINK.href}
+              aria-current={pathname === TRADE_LINK.href ? "page" : undefined}
+              className={`mr-2 hidden items-center gap-2 py-3 text-[0.62rem] font-medium tracking-[0.16em] uppercase transition-colors lg:inline-flex xl:mr-3 xl:text-[0.66rem] ${
+                pathname === TRADE_LINK.href ? "text-clay" : "text-ink-soft hover:text-clay"
+              }`}
+            >
+              <span aria-hidden className="h-px w-3 bg-clay" />
+              {TRADE_LINK.label}
+            </Link>
             <a
               href={whatsappLink(`Hello ${site.name}! I have a question.`)}
               target="_blank"
@@ -432,7 +452,7 @@ export function Header({
               })}
 
               {[
-                { href: "/hotel-bulk", label: "Hotel & Trade" },
+                TRADE_LINK,
                 { href: "/about", label: "About us" },
                 { href: "/contact", label: "Contact" },
               ].map((item, i) => (

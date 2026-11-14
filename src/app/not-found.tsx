@@ -40,7 +40,7 @@ export default async function NotFound() {
                 </Link>
               ))}
               <Link href="/hotel-bulk" className="chip">
-                Hotel &amp; trade
+                Hospitality &amp; trade
               </Link>
             </div>
           </div>

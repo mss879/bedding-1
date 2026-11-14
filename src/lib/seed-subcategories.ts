@@ -89,7 +89,7 @@ const SUBCATEGORIES: SubcategorySeed[] = [
   },
 
   // ── Luxury Wellness — the client's seven headings (Oct 28), vouchers last.
-  // Candles & Home Scents is the seventh: a link to the Fragrance shelf, in
+  // Candles & Home Scents is the seventh: a link to Home & Living's shelf, in
   // collection-art.ts, since a candle can only belong to one collection.
   {
     slug: "luxury-skincare",
@@ -142,24 +142,50 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     sort_order: 7,
   },
 
-  // ── Fragrance ──────────────────────────────────────────────────────────
+  // ── Fragrance — the client's five product headings (Oct 29). Their three
+  // services — Bespoke Perfume Creation, Fragrance Discovery Workshops and
+  // Private Scent Consultations — follow as pages in collection-art.ts, since
+  // they are booked, not bought.
   {
-    slug: "perfume",
+    slug: "niche-perfumes",
     category_slug: "fragrances",
-    name: "Perfume",
-    description: "Eaux de parfum, a discovery set and a solid perfume, composed around jasmine, oud and Ceylon tea.",
+    name: "Niche Perfumes",
+    description:
+      "Rare, characterful compositions for those who would rather not smell like everyone else — begin with the discovery set.",
     sort_order: 1,
   },
   {
-    slug: "home-fragrance",
+    slug: "luxury-eau-de-parfum",
     category_slug: "fragrances",
-    name: "Home Fragrance",
-    description: "Reed diffusers and candles that scent a room slowly, never all at once.",
+    name: "Luxury Eau de Parfum",
+    description: "Eaux de parfum at full concentration, made to carry from the first coffee to the last light.",
     sort_order: 2,
   },
+  {
+    slug: "perfume-oils",
+    category_slug: "fragrances",
+    name: "Perfume Oils",
+    description: "Alcohol-free perfume oils that sit close to the skin and deepen as they warm — a drop at the pulse is enough.",
+    sort_order: 3,
+  },
+  {
+    slug: "bath-body-fragrance",
+    category_slug: "fragrances",
+    name: "Bath & Body Fragrance",
+    description: "Scented oils, washes and mists — fragrance layered from the bath outward.",
+    sort_order: 4,
+  },
+  {
+    slug: "arabic-oriental-perfumes",
+    category_slug: "fragrances",
+    name: "Arabic & Oriental Perfumes",
+    description: "Oud, amber, rose and saffron — the deep, lingering perfumery of Arabia and the East.",
+    sort_order: 5,
+  },
 
-  // ── Home & Living — the client's ten headings (Oct 28). The tenth, Candles &
-  // Home Scents, links to the Fragrance shelf (collection-art.ts).
+  // ── Home & Living — the client's ten headings (Oct 28). Candles & Home
+  // Scents, the tenth, became a shelf here on Oct 29, when the client's
+  // Fragrance menu left home fragrance out; Wellness links across to it.
   {
     slug: "kitchen-dining",
     category_slug: "home-living",
@@ -223,6 +249,13 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     description: "Solid teak and hand-cut joinery — pieces that warm with age.",
     sort_order: 9,
   },
+  {
+    slug: "candles-home-scents",
+    category_slug: "home-living",
+    name: "Candles & Home Scents",
+    description: "Reed diffusers and candles that scent a room slowly, never all at once.",
+    sort_order: 10,
+  },
 
   // ── Pearls & Fine Jewelry ──────────────────────────────────────────────
   {
@@ -268,6 +301,15 @@ const SUBCATEGORIES: SubcategorySeed[] = [
     name: "Scarves & Hats",
     description: "Hand-painted batik silk and woven raffia, for the sun and the evening.",
     sort_order: 3,
+  },
+  // Added Oct 29 at the client's request. Last, not first: it opens empty, and
+  // a menu should not lead with a shelf that has nothing on it yet.
+  {
+    slug: "couture-custom-apparel",
+    category_slug: "fashion",
+    name: "Couture & Custom Apparel",
+    description: "One-of-a-kind and made-to-measure pieces, finished by hand and cut for you and your occasion.",
+    sort_order: 4,
   },
 ];
 
@@ -386,19 +428,16 @@ export const SUBCATEGORY_PRODUCTS: Record<string, string[]> = {
     "ayurvedic-half-day-ritual-voucher",
     "couples-spa-afternoon-voucher",
   ],
-  perfume: [
-    "enivrant-no-1-eau-de-parfum",
-    "jasmine-nocturne-eau-de-parfum",
-    "discovery-set-five-scents",
-    "oud-rose-solid-perfume",
-  ],
-  "home-fragrance": ["ceylon-tea-vetiver-reed-diffuser", "sandalwood-sea-salt-candle"],
+  "niche-perfumes": ["discovery-set-five-scents"],
+  "luxury-eau-de-parfum": ["enivrant-no-1-eau-de-parfum", "jasmine-nocturne-eau-de-parfum"],
+  "arabic-oriental-perfumes": ["oud-rose-solid-perfume"],
   "kitchen-dining": ["glazed-stoneware-dinner-set"],
   "art-accessories": ["hand-thrown-ceramic-vase"],
   "designer-lighting": ["rattan-pendant-light"],
   "decorative-accessories": ["travertine-brass-tray"],
   "luxury-rugs-textiles": ["handloom-cotton-throw"],
   "designer-furniture-handcrafted": ["teak-bedside-table"],
+  "candles-home-scents": ["ceylon-tea-vetiver-reed-diffuser", "sandalwood-sea-salt-candle"],
   "necklaces-pendants": ["freshwater-pearl-strand-necklace", "ceylon-blue-sapphire-pendant"],
   earrings: ["baroque-pearl-drop-earrings", "hammered-gold-vermeil-hoops"],
   "rings-bracelets": ["rainbow-moonstone-ring", "pearl-gold-vermeil-bracelet"],
@@ -409,11 +448,14 @@ export const SUBCATEGORY_PRODUCTS: Record<string, string[]> = {
 
 /**
  * Pieces that change collection. The Molee silk sleepwear was first filed
- * under Fashion; it belongs with Luxury Sleepwear & Robes.
+ * under Fashion; it belongs with Luxury Sleepwear & Robes. The candle and the
+ * diffuser left Fragrance for Home & Living's Candles & Home Scents (0013).
  */
 export const COLLECTION_MOVES: Record<string, string> = {
   "silk-robe-nightdress-set": "bedlinen",
   "silk-slip-nightdress": "bedlinen",
+  "ceylon-tea-vetiver-reed-diffuser": "home-living",
+  "sandalwood-sea-salt-candle": "home-living",
 };
 
 const SUBCATEGORY_OF: Record<string, string> = Object.fromEntries(

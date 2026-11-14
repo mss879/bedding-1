@@ -39,7 +39,7 @@ export const seedCategories: Category[] = [
     slug: "fragrances",
     name: "Fragrance",
     description:
-      "Eaux de parfum, diffusers and candles composed around jasmine, Ceylon tea, oud and sandalwood.",
+      "Eaux de parfum, perfume oils and oud, built on jasmine, Ceylon tea and sandalwood — with bespoke perfume by appointment.",
     image: "/images/categories/fragrances-perfume.webp",
     sort_order: 2,
   },
@@ -48,7 +48,7 @@ export const seedCategories: Category[] = [
     slug: "home-living",
     name: "Home & Living",
     description:
-      "Hand-thrown stoneware, rattan light, solid teak and travertine — quiet luxury for every room.",
+      "Hand-thrown stoneware, rattan light, solid teak, travertine and candlelight — quiet luxury for every room.",
     image: "/images/categories/home-living.webp",
     sort_order: 3,
   },

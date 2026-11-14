@@ -5,10 +5,12 @@ import { Reveal, Stagger, StaggerItem, MaskReveal } from "@/components/anim/Reve
 import { LineReveal } from "@/components/anim/TextReveal";
 import { ParallaxImage } from "@/components/anim/ParallaxImage";
 import { BulkInquiryForm } from "@/components/forms/BulkInquiryForm";
+import { ProductRail } from "@/components/home/ProductRail";
+import { getProducts } from "@/lib/catalog";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Hotel & Trade Orders",
+  title: "Hospitality & Trade",
   description:
     "Amenity, linen and interior programmes for hotels, villas, spas and restaurants — bespoke fragrance, robes, bedlinen and stoneware at volume pricing, discussed personally on WhatsApp.",
   alternates: { canonical: "/hotel-bulk" },
@@ -45,13 +47,34 @@ const steps = [
   { title: "Deliver", copy: "Packed per room and delivered on your schedule — with reorder support after." },
 ];
 
+/**
+ * Hotel-grade pieces from Fine Bedlinen & Sleep Luxury, where this page is
+ * listed in the menu — the heart of most trade orders. Shown in this order;
+ * any the catalogue no longer holds are skipped.
+ */
+const HOTEL_GRADE = [
+  "white-400-thread-count-hotel-set",
+  "hotel-stripe-egyptian-cotton-set",
+  "tie-closure-hotel-bedding-set",
+  "white-egyptian-cotton-satin-set",
+  "cloud-percale-sheet-set",
+  "white-belgian-flax-linen-set",
+  "goose-down-duvet",
+  "mulberry-silk-pillowcase-pair",
+  "waffle-weave-blanket",
+];
+
 const hospitalityPoints = [
   "Commercial-laundry tested bedlinen, towels and robes",
   "Bespoke signature scent, amenity bottles and embroidered monograms",
   "Volume pricing with reorder support, season after season",
 ];
 
-export default function HotelBulkPage() {
+export default async function HotelBulkPage() {
+  const bedlinen = await getProducts("bedlinen");
+  const bySlug = new Map(bedlinen.map((p) => [p.slug, p]));
+  const hotelGrade = HOTEL_GRADE.flatMap((slug) => bySlug.get(slug) ?? []);
+
   return (
     <div className="bg-cream pt-6 md:pt-8">
       <div className="container-x">
@@ -64,8 +87,14 @@ export default function HotelBulkPage() {
               </Link>
             </li>
             <li aria-hidden>/</li>
+            <li>
+              <Link href="/shop?category=bedlinen" className="transition-colors hover:text-clay">
+                Fine Bedlinen &amp; Sleep Luxury
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
             <li aria-current="page" className="text-ink">
-              Hotel &amp; trade
+              Hospitality &amp; trade
             </li>
           </ol>
         </nav>
@@ -187,6 +216,18 @@ export default function HotelBulkPage() {
           </div>
         </Reveal>
       </section>
+
+      {hotelGrade.length >= 4 && (
+        <ProductRail
+          products={hotelGrade}
+          eyebrow="From Fine Bedlinen & Sleep Luxury"
+          title="Hotel-grade, room by room"
+          subtitle="The sets, duvets and pillowcases most often specified for guest rooms — every one available at volume pricing."
+          moreHref="/shop?category=bedlinen"
+          moreLabel="All bedlinen"
+          tone="white"
+        />
+      )}
 
       {/* Process */}
       <section className="bg-parchment py-14 md:py-20" aria-label="How it works">

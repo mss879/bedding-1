@@ -54,20 +54,61 @@ export type CollectionPage = {
 };
 
 /**
- * Candles and diffusers are filed under Fragrance, but the client lists them
- * under Home & Living and Wellness too. A piece belongs to one collection, so
- * those two menus link across to the one shelf rather than each holding a copy.
+ * Candles and diffusers are a Home & Living shelf (the client's tenth heading),
+ * but the client lists them under Luxury Wellness too. A piece belongs to one
+ * collection, so Wellness links across to that shelf rather than holding a copy.
  */
 const CANDLES_HOME_SCENTS: CollectionPage = {
   name: "Candles & Home Scents",
-  href: "/shop?category=fragrances&sub=home-fragrance",
-  image: "/images/subcategories/home-fragrance.webp",
+  href: "/shop?category=home-living&sub=candles-home-scents",
+  image: "/images/subcategories/candles-home-scents.webp",
   blurb: "Reed diffusers and candles that scent a room slowly, never all at once.",
-  note: "In Fragrance",
+  note: "In Home & Living",
+};
+
+/**
+ * The three fragrance services from the client's Fragrance menu (Oct 29) —
+ * booked, not bought, so they are sections of one appointment page rather
+ * than shelves. They follow the five product headings, as in the client's list.
+ */
+const FRAGRANCE_SERVICES: CollectionPage[] = [
+  {
+    name: "Bespoke Perfume Creation",
+    href: "/fragrance-experiences#bespoke",
+    image: "/images/subcategories/bespoke-perfume-creation.webp",
+    blurb: "A fragrance composed for you alone, with a perfumer, over a series of sittings.",
+    note: "By appointment",
+  },
+  {
+    name: "Fragrance Discovery Workshops",
+    href: "/fragrance-experiences#workshops",
+    image: "/images/subcategories/fragrance-discovery-workshops.webp",
+    blurb: "An afternoon at the scent table — raw materials, blotters and a blend of your own to take home.",
+    note: "By appointment",
+  },
+  {
+    name: "Private Scent Consultations",
+    href: "/fragrance-experiences#consultations",
+    image: "/images/subcategories/private-scent-consultations.webp",
+    blurb: "One hour, one guide, and the library — to find the scent that is already yours.",
+    note: "By appointment",
+  },
+];
+
+/**
+ * Hospitality & Trade sits under Fine Bedlinen & Sleep Luxury — hotel linen is
+ * the heart of a trade order — as well as having its own place in the header
+ * (client question, Oct 29: "under Sleep Luxury, or a separate tab?" — both).
+ */
+export const HOSPITALITY_TRADE: CollectionPage = {
+  name: "Hospitality & Trade",
+  href: "/hotel-bulk",
+  image: "/images/subcategories/hospitality-trade.webp",
+  blurb: "Bedlinen, robes, amenities and signature scent for hotels, villas and spas, at volume pricing.",
+  note: "For hotels & villas",
 };
 
 const PAGES: Record<string, CollectionPage[]> = {
-  "home-living": [CANDLES_HOME_SCENTS],
   wellness: [
     CANDLES_HOME_SCENTS,
     {
@@ -77,6 +118,8 @@ const PAGES: Record<string, CollectionPage[]> = {
       blurb: "Ayurvedic retreats, spa sanctuaries and alpine resorts — and why Sri Lanka shines among them.",
     },
   ],
+  fragrances: FRAGRANCE_SERVICES,
+  bedlinen: [HOSPITALITY_TRADE],
 };
 
 export function collectionPages(slug?: string): CollectionPage[] {

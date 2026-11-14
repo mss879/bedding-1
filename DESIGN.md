@@ -145,11 +145,13 @@ WebGL failure falls through to a CSS gradient, full dispose on unmount.
 ## 9. Layout patterns
 
 - **Header**: ink announcement rail → white sticky bar (wordmark, dominant search,
-  WhatsApp, basket) → centred row of the six collections under their full names, then
-  About us. Each name is a button (with a small chevron) that opens its **collection
+  Hospitality & Trade from lg up, WhatsApp, basket) → centred row of the six collections
+  under their full names, then About us. That row is full — about 13px to spare at
+  1024px — so nothing else goes in it; utility links belong in the top bar. Each name is a button (with a small chevron) that opens its **collection
   panel on click** — never on hover: intro and "Explore the collection" on the left, the
   sub-categories as 56px square thumbnails with names in the middle (three columns past
-  six entries), then pages — marked "Feature", or with their own note ("In Fragrance") —
+  six entries), then pages — marked "Feature", or with their own note ("By
+  appointment", "In Home & Living", "For hotels & villas") —
   and the collection's
   banner cropped 4:5 with its italic tagline on the right. It fades, closes on a second
   click, an outside press, Escape (focus returns to the name) or any link. A collection
@@ -179,6 +181,13 @@ WebGL failure falls through to a CSS gradient, full dispose on unmount.
 - **Editorial** (`/wellness-tourism`): 21:9 banner with the title over the clear third →
   statement + a numbered list of destinations → a 4:5 Sri Lanka feature → a centred
   closing line → the vouchers band (beeswax) with three steps → a voucher rail.
+  `/fragrance-experiences` follows the same grammar: banner → statement + numbered index
+  of the three services → one section each (4:5 photograph, alternating sides, "What to
+  expect" list, Request an appointment + Ask on WhatsApp) → appointment band (beeswax)
+  with three steps and the form, which saves an inquiry and opens WhatsApp → fragrance rail.
+- **Hospitality & Trade** (`/hotel-bulk`): its breadcrumb runs through Fine Bedlinen &
+  Sleep Luxury, where the menu lists it, and a rail of hotel-grade bedlinen sits between
+  the hospitality band and the process.
 - **Basket** (`/basket`): line items with a free-delivery progress rule, sticky summary
   card, WhatsApp fallback, and a "complete the ritual" rail. Empty state is a photograph.
   Free delivery is measured on physical pieces only; a vouchers-only basket shows no
@@ -197,7 +206,10 @@ dusty-blue accents, travertine and linen surfaces.
 
 Sub-category tiles are mostly square crops of the same shoot's product and editorial
 photographs; the spa-voucher, sleepwear and Wellness Tourism images are new renders in
-the same art direction (Oct 2026). Every render is vetted for lettering and brand marks
+the same art direction (Oct 2026), as are Couture & Custom Apparel, Perfume Oils and the
+fragrance workshop table (Nov 2026, also `editorial/fragrance-workshop.webp`). A renamed
+tile keeps its old file too (`perfume.webp`, `home-fragrance.webp`) so a database not yet
+migrated still shows a photograph. Every render is vetted for lettering and brand marks
 before it is committed — a garment label was retouched clean on the sleepwear tile. A
 replacement gets a new file name: Next 16 refuses local image URLs with query strings.
 
@@ -228,7 +240,13 @@ paths alongside Unsplash and Supabase Storage.
   Candles & Home Scents (a page link). Under Luxury Wellness, the client's seven — Luxury
   Skincare, Aromatherapy & Essential Oils, Spa & Bath Rituals, Wellness Apparel, Holistic
   Wellness, Luxury Hair & Body Care, Candles & Home Scents — with Wellness Vouchers &
-  Spa Discounts kept after them.
+  Spa Discounts kept after them. Under Fragrance, the client's eight (migration 0013):
+  five shelves — Niche Perfumes, Luxury Eau de Parfum, Perfume Oils, Bath & Body
+  Fragrance, Arabic & Oriental Perfumes — then three services as pages: Bespoke Perfume
+  Creation, Fragrance Discovery Workshops, Private Scent Consultations. Under Fashion &
+  Accessories, Clothing, Bags, Scarves & Hats and Couture & Custom Apparel (last, as it
+  opens empty). Home & Living's Candles & Home Scents is a real shelf since 0013 — the
+  candle and diffuser moved there from Fragrance.
 - A product sits in one collection and at most one of its sub-categories. Sub-category
   slugs are unique across the catalogue; the dashboard refuses a sub-category from
   another collection.
@@ -237,11 +255,12 @@ paths alongside Unsplash and Supabase Storage.
   soon" and its shelf says new pieces are on their way; it is noindex and left out of
   the sitemap until something is filed under it. While searching, the chips narrow to
   sub-categories with a match.
-- **Pages** beside the sub-categories (Wellness Tourism under Luxury Wellness) are code,
-  in `lib/collection-art.ts`, like banners: designed pages, not catalogue rows. A page
-  can also link across to another collection's shelf: Candles & Home Scents, under Home
-  & Living and Luxury Wellness, opens Fragrance → Home Fragrance, since a piece belongs
-  to one collection.
+- **Pages** beside the sub-categories are code, in `lib/collection-art.ts`, like banners:
+  designed pages, not catalogue rows — Wellness Tourism under Luxury Wellness, the three
+  fragrance services (sections of `/fragrance-experiences`, booked rather than bought),
+  and Hospitality & Trade under Fine Bedlinen & Sleep Luxury. A page can also link across
+  to another collection's shelf: Candles & Home Scents under Luxury Wellness opens Home &
+  Living's shelf, since a piece belongs to one collection.
 - **Spa vouchers** are products of kind `voucher`: options are treatments, compare-at is
   the spa's own price, and each unit bought gets a code (`ENV-XXXX-XXXX`) in the
   `vouchers` table — issued when paid (card: automatically; bank transfer: when the

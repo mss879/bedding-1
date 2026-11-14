@@ -94,8 +94,9 @@ export function Footer({ categories }: { categories: Category[] }) {
             <ul className="-my-1.5 space-y-0.5 text-sm">
               {[
                 { href: "/about", label: "About us" },
-                { href: "/hotel-bulk", label: "Hotel & trade" },
+                { href: "/hotel-bulk", label: "Hospitality & trade" },
                 { href: "/wellness-tourism", label: "Wellness tourism & spa vouchers" },
+                { href: "/fragrance-experiences", label: "Bespoke fragrance & consultations" },
                 { href: "/contact", label: "Contact & concierge" },
                 { href: "/basket", label: "Your basket" },
                 { href: "/terms", label: "Terms & conditions" },

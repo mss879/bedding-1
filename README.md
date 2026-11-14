@@ -62,6 +62,13 @@ Supabase Auth email and password and manages the data held there (see
      table and three draft spa vouchers, whose photographs it points at the
      copies already uploaded to the bucket. **Run it before deploying the
      code that needs it** — see [Sub-categories and spa vouchers](#sub-categories-and-spa-vouchers).
+   - [`supabase/migrations/0012_home_living_wellness_menus.sql`](supabase/migrations/0012_home_living_wellness_menus.sql) —
+     the client's Home & Living and Luxury Wellness headings.
+   - [`supabase/migrations/0013_fragrance_fashion_menus.sql`](supabase/migrations/0013_fragrance_fashion_menus.sql) —
+     the client's five Fragrance headings, Couture & Custom Apparel under
+     Fashion, and the candle and diffuser moved to Home & Living's Candles &
+     Home Scents. Needs 0011 and 0012 (it stops with a message if either is
+     missing). **Run it, then deploy.**
 3. Copy `.env.example` to `.env.local` and fill in:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — reads the catalogue, and checks admin
@@ -86,7 +93,7 @@ whichever variable is missing.
 | --- | --- | --- |
 | `categories`, `products` | Catalog (sizes/prices as JSONB, storefront visibility flags) | read (anon) |
 | `orders`, `order_items` | Retail purchase flow (server re-prices every line; COD / bank transfer) | none — server-only writes |
-| `inquiries` | Contact + hotel/bulk inquiries | none — server-only writes |
+| `inquiries` | Contact, hotel/bulk and fragrance-appointment inquiries | none — server-only writes |
 | `newsletter_subscribers` | Footer signups | none — server-only writes |
 | `admin_users` | Supabase accounts allowed into `/admin` | none — server-only |
 | `subcategories` | One level under each collection (migration 0011) | read (anon) |
@@ -275,7 +282,8 @@ return URL is built from it — Paycorp cannot redirect a shopper to localhost.
 ## Structure
 
 - `src/app/(store)/` — storefront pages: home, `shop` (category filters),
-  `product/[slug]`, `hotel-bulk`, `about`, `contact`, `terms`, `checkout` (+ success);
+  `product/[slug]`, `hotel-bulk` (Hospitality & Trade), `fragrance-experiences`,
+  `wellness-tourism`, `about`, `contact`, `terms`, `checkout` (+ success);
   chrome lives in the group layout.
 - `src/app/admin/` — admin dashboard (own shell, no storefront chrome).
 - `src/lib/` — site config (`site.ts`), catalog data layer with Supabase

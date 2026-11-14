@@ -93,7 +93,7 @@ export default async function HomePage() {
         products={fragrances}
         eyebrow="Fragrance"
         title="The scent library"
-        subtitle="Six compositions built on jasmine, Ceylon tea, cinnamon and oud. Undecided? Start with the discovery set."
+        subtitle="Compositions built on jasmine, Ceylon tea, cinnamon and oud. Undecided? Start with the discovery set."
         moreHref="/shop?category=fragrances"
         moreLabel="All fragrance"
         tone="white"
