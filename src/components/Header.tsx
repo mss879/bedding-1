@@ -295,28 +295,24 @@ export function Header({
             transition={{ duration: 0.15, ease: "easeOut" }}
             className="absolute inset-x-0 top-full hidden border-t hairline bg-white shadow-pop lg:block"
           >
-            <div className="container-x grid grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)_minmax(0,0.85fr)] gap-10 py-9 xl:gap-14">
-              <div>
-                <p className="eyebrow">{activeMega.name}</p>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
-                  {activeMega.description}
-                </p>
+            <div className="container-x max-h-[calc(100dvh-10rem)] overflow-y-auto py-8 xl:py-9">
+              <div className="flex items-end justify-between gap-10 border-b hairline pb-6">
+                <div className="max-w-2xl">
+                  <p className="eyebrow">{activeMega.name}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                    {activeMega.description}
+                  </p>
+                </div>
                 <Link
                   href={`/shop?category=${activeMega.slug}`}
                   onClick={closeMega}
-                  className="link-rule mt-6 inline-block"
+                  className="link-rule mb-1 inline-block shrink-0"
                 >
                   Explore the collection
                 </Link>
               </div>
 
-              <ul
-                className={`grid content-start gap-x-6 gap-y-3 ${
-                  activeEntry.subcategories.length + activeEntry.pages.length > 6
-                    ? "grid-cols-3"
-                    : "grid-cols-2"
-                }`}
-              >
+              <ul className="mt-6 grid grid-cols-3 content-start gap-x-8 gap-y-4 xl:gap-x-12 xl:gap-y-5">
                 {activeEntry.subcategories.map((s) => (
                   <li key={s.slug}>
                     <PanelLink
@@ -340,26 +336,6 @@ export function Header({
                 ))}
               </ul>
 
-              <Link
-                href={`/shop?category=${activeMega.slug}`}
-                onClick={closeMega}
-                tabIndex={-1}
-                aria-hidden
-                className="group block"
-              >
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-sm bg-sand">
-                  <Image
-                    src={activeEntry.banner}
-                    alt=""
-                    fill
-                    sizes="280px"
-                    className="object-cover object-[70%_50%] transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                </span>
-                <span className="mt-3 block font-display text-[1.05rem] italic leading-snug text-clay">
-                  {activeEntry.tagline}
-                </span>
-              </Link>
             </div>
           </motion.div>
         )}
@@ -502,20 +478,20 @@ function PanelLink({
   onNavigate: () => void;
 }) {
   return (
-    <Link href={href} onClick={onNavigate} className="group flex items-center gap-3.5 py-1">
-      <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-sm bg-sand">
+    <Link href={href} onClick={onNavigate} className="group flex h-full items-center gap-4 py-1">
+      <span className="relative h-18 w-18 shrink-0 overflow-hidden rounded-sm bg-sand">
         {image && (
           <Image
             src={image}
             alt=""
             fill
-            sizes="56px"
+            sizes="72px"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.08]"
           />
         )}
       </span>
       <span className="min-w-0">
-        <span className="block font-display text-[1.02rem] leading-snug transition-colors group-hover:text-clay">
+        <span className="block text-balance font-display text-[0.9375rem] leading-snug transition-colors group-hover:text-clay">
           {name}
         </span>
         {label && (
